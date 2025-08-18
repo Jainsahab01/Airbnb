@@ -1,0 +1,21 @@
+<% layout("./listing/layouts/boilerplate") %>
+
+<link rel="stylesheet" href="/css/style.css">
+
+<body class="container">
+    <h1>All Chats</h1>
+<div class="row row-cols-lg-3 row-cols-md-3 row-cols-sm-1">
+<% for(list of lists){ %>
+<a href="/listing/<%= list.id%>" class="listing-link">
+<div class="card col" style="width: 20rem;">
+  <img src="<%=list.image.url %>" class="card-img-top"  style="height: 20rem;"alt="list_images">
+  <div class="card-img-overlay"></div>
+  <div class="card-body ">
+    <p class="card-text"><b><%= list.title%></b></p>
+    <p>Price : &#8377  <%= list.price %>/night</p>
+  </div>
+</div>
+</a>
+<% } %>
+</div>
+</body>

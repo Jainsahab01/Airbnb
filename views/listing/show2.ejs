@@ -1,0 +1,79 @@
+<% layout("./listing/layouts/boilerplate") %>
+<link rel="stylesheet" href="/css/style.css">
+<body class="container">
+<div class="row ">
+    <div class="col col-12 offset-3">
+        <h3><%= lists.title %></h3>
+    </div>
+<div class="card col-12 offset-3" style="width: 25rem; margin-top: 5px; background-color:  rgb(229, 207, 178);">
+  <img src="<%= lists.image.url%>" style="width:100%;" class="card-img-top" alt="list_image">
+  <div class="card-body">
+    <p>Username : <%= lists.owner.username %></p>
+    <p>Description : <%= lists.description %></p>
+    <p>Price : &#8377 <%= lists.price %>/night</p>
+    <p>City:<%= lists.location %></p>
+    <p>Country : <%= lists.country %></p>
+  </div>
+  </div>
+</div>
+
+<% if(currUser && currUser._id.equals(lists.owner._id)){ %>
+<div class="offset-5" style="display: flex; margin-bottom: 20px;">
+    <form method="get" action="/listing/<%= lists.id %>/edit">
+        <button style="width: 65px; background-color: green;">Edit</button>
+    </form> &nbsp; &nbsp; &nbsp;
+    <form method="post" action="/listing/<%= lists.id %>/delete?_method=DELETE">
+        <button style="background-color: red;">Delete</button>
+    </form>
+    <hr/>
+</div>
+  <% } %> 
+<div class="col-8 offset-5" style="width: 25rem;">
+    <hr/>
+    <%  if(currUser){  %>
+    <h2>Feedback Here!</h2> 
+    <form method="post" action="/listing/<%= lists.id %>/review" novalidate class="needs-validation">
+        <div>
+        <label class="form-label" for="rating">Rating:</label>
+        <input type="range" min="1" max="5" class="form-control"required id="rating" name="review[rating]">
+        </div>
+          <div>
+        <label class="form-label" for="comment">Comment:</label>
+        <textarea row="10" col="30" class="form-control" id="comment" name="review[comment]"  required></textarea>
+        <div class="invalid-feedback">Please give a some comment of your review</div>
+    </div>
+        <button type="submit">submit</button>
+    </form>
+    <% } %> 
+</div>
+
+
+<div><hr/>
+    <% if(lists.review.length >0){ %>
+<ul>
+    <div class="row">
+         <div class="col-6 offset-5">
+    <h4>All reviews here!</h4>
+    </div>
+    <% for(let reviews of lists.review){%>
+        <div class="card col-5 ms-3 mt-3 ml-2 mr-2 " style="background-color: gray; color: white;">
+           <div class="card-body">  
+            <li class="card-title" style="text-decoration: none;">Username: <%= reviews.author.username %></li>
+            <li class="card-text" >Comment: <%= reviews.comment %></li>
+            <li class="card-text">Rating: <%=reviews.rating %>star</li>
+           </div>
+
+           <% if(currUser && currUser._id.equals(reviews.author._id)){ %>
+           <form method="post" action="/listing/<%=lists._id%>/reviews/<%= reviews._id%>?_method=DELETE">
+            <button class="btn btn-success">Delete</button>
+           </form>
+            <% } %> 
+        </div>   
+    <% } %>
+    </div>
+</ul>
+<% }%>
+
+
+<script src="/js/script.js"></script>
+</body>

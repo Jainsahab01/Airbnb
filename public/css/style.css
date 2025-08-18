@@ -1,0 +1,93 @@
+body {
+    left:0;
+    padding: 0;
+    
+    margin: 0;
+    width: 100%;
+    box-sizing: border-box;
+    width: 100%;
+    
+
+}
+
+
+.container {
+    background-color: rgb(229, 207, 178);
+    padding:0;
+    margin: 0;
+    width: 100%;
+    
+    
+    padding-top: 0;
+    
+    box-sizing: border-box;
+}
+.row {
+    width: 100vh;
+}
+.nav {
+    width: 200vh;
+    background-color: rgb(10, 12, 12);
+    margin:0;
+    left: 0;
+}
+
+.row {
+    width: 200vh;
+    display: flex;
+    flex-wrap: wrap;
+    padding:5px;
+   background-color: rgb(229, 207, 178);    
+}
+.form-control {
+    width: 300px;
+}
+ div input {
+    width: 40%;
+}
+.card {
+     margin-bottom: 10px;
+     border: none !important;
+}
+.card-img-top {
+    border-radius: 1rem;
+    width: 100%;
+    object-fit: cover !important;
+}
+.card-body {
+    padding: 0 !important;    
+}
+.card-text {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+.listing-link {
+    text-decoration: none;
+}
+.card-img-overlay {
+    opacity: 0;
+}
+.card-img-overlay:hover {
+    opacity: 0.3;
+    background-color: white;
+}
+.f-info {
+    width: 200vh;
+    background-color: cornsilk;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+.f-info-socials, .f-info-links, .f-info-brands {
+    width: 100%;
+}
+.f-info-socials i{
+    font-size: 2 rem;
+    margin-right: 5px;
+}
+.f-info-links a{
+    text-decoration: none;
+
+}
+.f-info-links a:hover {
+    text-decoration: underline;
+}

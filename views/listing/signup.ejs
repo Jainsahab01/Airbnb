@@ -1,0 +1,30 @@
+<% layout("./listing/layouts/boilerplate") %>
+<body class="container">
+<div class="row">
+<div class="col row-8 col-8 offset-3">
+    <h1>Signup Here!</h1>
+        <form method="post" action="/signup" novalidate class="needs-validation" >
+        <div>
+        <label for="username" class="form-label">Username</label>
+        <input type="text" name="username" id="username" placeholder="Enter User name" class="form-control" required>
+         <div class="valid-feedback">Username looks good</div>
+    </div> 
+
+        <div >
+        <label for="email" class="form-label">Email</label>
+        <input type="text" name="email" id="email" placeholder="Enter Email here" class="form-control" required>
+         <div class="invalid-feedback">Email required</div>
+    </div>
+    <div >
+        <label for="password" class="form-label">Password</label>
+        <input type="text" name="password" id="password"  placeholder="Enter password here" class="form-control" required>
+         <div class="invalid-feedback">password required</div>
+    </div>
+    <br/>
+      <button class="btn btn-success" type="submit">Signup</button>
+
+     <br/> <br/> <br/>
+        </form>
+</div>
+</div>
+</body>
