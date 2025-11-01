@@ -95,7 +95,7 @@ const validateListing = (req,res,next)=>{
 
 
 const validateReview = (req,res,next)=>{
-    let {err} =reviewSchema.validate(req.body);
+    let {err} = reviewSchema.validate(req.body);
     if(err){
         let errMsg= err.details.map((el)=> {
             el.message.join(",");

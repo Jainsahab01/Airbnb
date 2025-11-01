@@ -15,7 +15,7 @@ const listingSchema = new Schema({
     price: Number,
     image:{
         url:String,
-        filename:String,    
+        filename:String,
     },
     location:String,
     country:String,
